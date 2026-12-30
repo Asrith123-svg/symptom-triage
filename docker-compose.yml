@@ -1,0 +1,24 @@
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: triage
+      MYSQL_USER: triage
+      MYSQL_PASSWORD: triage
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: mysql+pymysql://triage:triage@db:3306/triage
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
