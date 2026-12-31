@@ -16,6 +16,8 @@ AI symptom tools often give confident answers even when the information is incom
 
 \## Current status
 
+\- Follow-up endpoint (`GET /cases/{id}/followup`) asks one question per gap using an LLM client interface. Currently uses a fake client; invalid model output routes the case to clinician review.
+
 
 
 \- Red-flag rules (chest pain, stroke signs, severe bleeding) escalate cases immediately, with no AI involved.
