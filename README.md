@@ -18,6 +18,18 @@ AI symptom tools often give confident answers even when the information is incom
 
 
 
+\- Red-flag rules (chest pain, stroke signs, severe bleeding) escalate cases immediately, with no AI involved.
+
+\- Completeness check returns a score and the missing items.
+
+\- Each case gets a triage status: `escalated\_urgent`, `needs\_followup`, or `ready\_for\_triage`.
+
+\- Unit tests run with `docker compose run --rm api python -m pytest -v`.
+
+\- Known limitation: red-flag matching uses exact phrases, so variations like "chest pressure" won't trigger the rule yet.
+
+
+
 \- `POST /cases`: validates a case with Pydantic and stores it with its symptoms in MySQL, in one transaction.
 
 \- Runs locally with Docker Compose (API + MariaDB).
