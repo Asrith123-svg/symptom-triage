@@ -14,6 +14,7 @@ class Case(Base):
     sex: Mapped[str] = mapped_column(String(20))
     complaint: Mapped[str] = mapped_column(String(255))
     status: Mapped[str] = mapped_column(String(30), default="open")
+    triage_status: Mapped[str] = mapped_column(String(30), default="open")
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
     symptoms: Mapped[list["Symptom"]] = relationship(
