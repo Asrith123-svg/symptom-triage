@@ -37,3 +37,8 @@ Then open http://localhost:8000/docs.
 - GitHub Actions to run the tests and evaluation on every push
 - AWS deployment (Secrets Manager, ECR)
 - Kubernetes deployment on a local kind cluster
+
+## Evaluation
+
+- Original set (17 cases): 17/17 correct after widening the phrase list. This set was used to tune the rules, so it is not a fair test.
+- Held-out set (8 cases, written before any rule changes): 3/8 correct. All five red-flag cases with new wording were missed (`crushing pain in my chest`, `numbness on my left side`, `coughing up blood`, `can't speak clearly`, and chest pain with fever). The rules match exact phrases and don't generalize.

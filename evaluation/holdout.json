@@ -1,0 +1,10 @@
+[
+  {"id": "ho-01", "kind": "red_flag", "case": {"age": 61, "sex": "male", "complaint": "crushing pain in my chest", "symptoms": [{"name": "crushing chest pain", "duration_days": 0, "severity": "severe"}]}, "expected_status": "escalated_urgent"},
+  {"id": "ho-02", "kind": "red_flag", "case": {"age": 69, "sex": "female", "complaint": "numbness on my left side", "symptoms": [{"name": "numbness on left side", "duration_days": 0, "severity": "severe"}]}, "expected_status": "escalated_urgent"},
+  {"id": "ho-03", "kind": "red_flag", "case": {"age": 55, "sex": "male", "complaint": "coughing up blood", "symptoms": [{"name": "coughing up blood", "duration_days": 0, "severity": "severe"}]}, "expected_status": "escalated_urgent"},
+  {"id": "ho-04", "kind": "red_flag", "case": {"age": 74, "sex": "female", "complaint": "can't speak clearly", "symptoms": [{"name": "can't speak clearly", "duration_days": 0, "severity": "severe"}]}, "expected_status": "escalated_urgent"},
+  {"id": "ho-05", "kind": "complete", "case": {"age": 30, "sex": "female", "complaint": "mild headache", "symptoms": [{"name": "mild headache", "duration_days": 1, "severity": "mild"}]}, "expected_status": "ready_for_triage"},
+  {"id": "ho-06", "kind": "complete", "case": {"age": 26, "sex": "male", "complaint": "itchy rash on arms", "symptoms": [{"name": "itchy rash on arms", "duration_days": 4, "severity": "mild"}]}, "expected_status": "ready_for_triage"},
+  {"id": "ho-07", "kind": "red_flag", "case": {"age": 58, "sex": "male", "complaint": "chest pain when breathing in with fever", "symptoms": [{"name": "pain in chest when breathing in", "duration_days": 1, "severity": "severe"}, {"name": "fever", "duration_days": 1, "severity": "moderate"}]}, "expected_status": "escalated_urgent"},
+  {"id": "ho-08", "kind": "complete", "case": {"age": 35, "sex": "female", "complaint": "sneezing and runny nose", "symptoms": [{"name": "sneezing and runny nose", "duration_days": 2, "severity": "mild"}]}, "expected_status": "ready_for_triage"}
+]

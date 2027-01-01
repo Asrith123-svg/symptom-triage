@@ -3,7 +3,8 @@ from pathlib import Path
 
 from app.rules import check_completeness, find_red_flags
 
-CASES_FILE = Path(__file__).parent / "cases.json"
+EVAL_DIR = Path(__file__).parent
+CASES_FILE = EVAL_DIR / "cases.json"
 
 
 def triage_status(case: dict) -> str:
@@ -43,5 +44,15 @@ def main() -> None:
     )
 
 
+def score_file(path: Path) -> None:
+    cases = json.loads(path.read_text(encoding="utf-8"))
+    misses = [
+        c["id"] for c in cases if triage_status(c["case"]) != c["expected_status"]
+    ]
+    correct = len(cases) - len(misses)
+    print(f"{path.name}: {correct}/{len(cases)} correct, misses: {misses or 'none'}")
+
+
 if __name__ == "__main__":
     main()
+    score_file(EVAL_DIR / "holdout.json")
