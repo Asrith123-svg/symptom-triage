@@ -32,6 +32,7 @@ AI symptom tools often give confident answers even when the information is incom
 - Gemini's free tier is slow and sometimes unavailable, so the follow-up step falls back to clinician review when the model fails.
 - Database tables are created at startup, not managed by migrations.
 - The evaluation set is small and hand-labeled, so it shows the behavior on these examples, not real-world accuracy.
+- The database password is set as a plain environment variable on OpenShift, not in a Secret.
 
 ## Run it
 
@@ -40,9 +41,6 @@ docker compose up --build
 ```
 
 Then open http://localhost:8000/docs.
-## Run it
-
-...
 
 ## AWS
 
@@ -50,9 +48,14 @@ Then open http://localhost:8000/docs.
 - The Gemini API key is stored in AWS Secrets Manager as `symptom-triage/llm`, not in the image or the repo.
 - Deployments use a dedicated IAM user (`triage-app`) with only the permissions it needs.
 
+## Deployment
+
+- **Container image:** built from the Dockerfile and pushed to a private Amazon ECR repository.
+- **Cluster:** runs on Red Hat OpenShift Developer Sandbox, a managed Kubernetes cluster. The API and MariaDB run as separate pods, and the API is exposed through an HTTPS route.
+- **Live endpoint:** `https://symptom-triage-api-asrithsharma27-dev.apps.rm2.thpm.p1.openshiftapps.com/docs`
+- **Note:** the sandbox is temporary, so the live link may stop working.
 
 ## Planned
 
 - Validate a broader red-flag phrase list on a new held-out set, not the one used for tuning
-- AWS deployment (Secrets Manager, ECR)
-- Kubernetes deployment on a local kind cluster
+- Move the database settings and the API key into an OpenShift Secret
