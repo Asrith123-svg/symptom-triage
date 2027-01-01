@@ -13,3 +13,8 @@ class CaseIn(BaseModel):
     sex: Literal["female", "male", "other"]
     complaint: str = Field(min_length=1, max_length=255)
     symptoms: list[SymptomIn] = []
+
+class ReviewIn(BaseModel):
+    reviewer: str = Field(min_length=1, max_length=80)
+    new_status: Literal["ready_for_triage", "escalated_urgent", "needs_followup", "closed"]
+    reason: str = Field(default="", max_length=255)

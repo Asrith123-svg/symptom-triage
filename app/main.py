@@ -99,3 +99,34 @@ def get_followup(case_id: int, db: Session = Depends(get_db)):
         }
 
     return {"case_id": case_id, "followup": followup}
+
+@app.get("/reviews")
+def list_reviews(db: Session = Depends(get_db)):
+    cases = db.query(models.Case).filter(models.Case.triage_status == "needs_review").all()
+    return [
+        {"id": c.id, "complaint": c.complaint, "triage_status": c.triage_status}
+        for c in cases
+    ]
+
+
+@app.post("/reviews/{case_id}")
+def review_case(case_id: int, review: schemas.ReviewIn, db: Session = Depends(get_db)):
+    case = db.get(models.Case, case_id)
+    if case is None:
+        raise HTTPException(status_code=404, detail="Case not found")
+    if case.triage_status != "needs_review":
+        raise HTTPException(status_code=409, detail="Case is not awaiting review")
+
+    old_status = case.triage_status
+    case.triage_status = review.new_status
+    db.add(
+        models.AuditLog(
+            case_id=case_id,
+            old_status=old_status,
+            new_status=review.new_status,
+            reviewer=review.reviewer,
+            reason=review.reason,
+        )
+    )
+    db.commit()
+    return {"id": case_id, "triage_status": review.new_status}

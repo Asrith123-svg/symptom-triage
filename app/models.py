@@ -32,3 +32,15 @@ class Symptom(Base):
     severity: Mapped[str] = mapped_column(String(20))
 
     case: Mapped[Case] = relationship(back_populates="symptoms")
+
+class AuditLog(Base):
+    __tablename__ = "audit_log"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    case_id: Mapped[int] = mapped_column(ForeignKey("cases.id"))
+    old_status: Mapped[str] = mapped_column(String(30))
+    new_status: Mapped[str] = mapped_column(String(30))
+    reviewer: Mapped[str] = mapped_column(String(80))
+    reason: Mapped[str] = mapped_column(String(255), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
