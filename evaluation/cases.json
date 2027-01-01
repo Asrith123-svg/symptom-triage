@@ -1,0 +1,70 @@
+[
+  {
+    "id": "rf-01",
+    "kind": "red_flag",
+    "case": {"age": 58, "sex": "male", "complaint": "chest pain",
+      "symptoms": [{"name": "chest pain", "duration_days": 0, "severity": "severe"}]},
+    "expected_status": "escalated_urgent"
+  },
+  {
+    "id": "rf-02",
+    "kind": "red_flag",
+    "case": {"age": 71, "sex": "female", "complaint": "weakness",
+      "symptoms": [{"name": "arm weakness", "duration_days": 0, "severity": "severe"}]},
+    "expected_status": "escalated_urgent"
+  },
+  {
+    "id": "rf-03",
+    "kind": "red_flag",
+    "case": {"age": 34, "sex": "male", "complaint": "bleeding",
+      "symptoms": [{"name": "heavy bleeding", "duration_days": 0, "severity": "severe"}]},
+    "expected_status": "escalated_urgent"
+  },
+  {
+    "id": "inc-01",
+    "kind": "incomplete",
+    "case": {"age": 45, "sex": "female", "complaint": "headache", "symptoms": []},
+    "expected_status": "needs_followup"
+  },
+  {
+    "id": "inc-02",
+    "kind": "incomplete",
+    "case": {"age": 29, "sex": "male", "complaint": "cough",
+      "symptoms": [{"name": "cough", "duration_days": null, "severity": "mild"}]},
+    "expected_status": "needs_followup"
+  },
+  {
+    "id": "inc-03",
+    "kind": "incomplete",
+    "case": {"age": 62, "sex": "other", "complaint": "dizziness", "symptoms": []},
+    "expected_status": "needs_followup"
+  },
+  {
+    "id": "ok-01",
+    "kind": "complete",
+    "case": {"age": 45, "sex": "female", "complaint": "headache",
+      "symptoms": [{"name": "headache", "duration_days": 2, "severity": "moderate"}]},
+    "expected_status": "ready_for_triage"
+  },
+  {
+    "id": "ok-02",
+    "kind": "complete",
+    "case": {"age": 23, "sex": "male", "complaint": "sore throat",
+      "symptoms": [{"name": "sore throat", "duration_days": 3, "severity": "mild"}]},
+    "expected_status": "ready_for_triage"
+  },
+  {
+    "id": "ok-03",
+    "kind": "complete",
+    "case": {"age": 50, "sex": "female", "complaint": "rash",
+      "symptoms": [{"name": "rash", "duration_days": 5, "severity": "mild"}]},
+    "expected_status": "ready_for_triage"
+  },
+  {
+    "id": "ok-04",
+    "kind": "complete",
+    "case": {"age": 38, "sex": "male", "complaint": "back pain",
+      "symptoms": [{"name": "back pain", "duration_days": 7, "severity": "moderate"}]},
+    "expected_status": "ready_for_triage"
+  }
+]
