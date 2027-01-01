@@ -1,13 +1,24 @@
 RED_FLAG_PATTERNS = [
-    {"name": "possible cardiac event", "any_of": ["chest pain", "chest tightness"]},
-    {"name": "possible stroke", "any_of": ["face drooping", "arm weakness", "slurred speech"]},
-    {"name": "severe bleeding", "any_of": ["heavy bleeding", "vomiting blood"]},
+    {
+        "name": "possible cardiac event",
+        "any_of": ["chest pain", "chest tightness", "chest pressure", "tight chest"],
+    },
+    {
+        "name": "possible stroke",
+        "any_of": ["face drooping", "face droop", "arm weakness", "slurred speech"],
+    },
+    {
+        "name": "severe bleeding",
+        "any_of": ["heavy bleeding", "vomiting blood", "vomited blood"],
+    },
 ]
 
 
 def find_red_flags(symptom_names: list[str]) -> list[str]:
     names = {n.lower().strip() for n in symptom_names}
     return [p["name"] for p in RED_FLAG_PATTERNS if names & set(p["any_of"])]
+
+
 REQUIRED_CASE_FIELDS = ["age", "sex", "complaint"]
 
 
