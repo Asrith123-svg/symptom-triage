@@ -40,6 +40,16 @@ docker compose up --build
 ```
 
 Then open http://localhost:8000/docs.
+## Run it
+
+...
+
+## AWS
+
+- Image is pushed to a private Amazon ECR repository (`symptom-triage-api`) in us-east-1.
+- The Gemini API key is stored in AWS Secrets Manager as `symptom-triage/llm`, not in the image or the repo.
+- Deployments use a dedicated IAM user (`triage-app`) with only the permissions it needs.
+
 
 ## Planned
 
