@@ -1,12 +1,12 @@
-from fastapi import HTTPException
-from .llm import FakeLLM, build_followup_prompt, parse_followup
+import os
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy.orm import Session
 
 from . import models, schemas
 from .database import Base, SessionLocal, engine
+from .llm import FakeLLM, GeminiClient, build_followup_prompt, parse_followup
 from .rules import check_completeness, find_red_flags
 
 
@@ -26,6 +26,12 @@ def get_db():
         yield db
     finally:
         db.close()
+
+
+if os.getenv("LLM_API_KEY"):
+    llm_client = GeminiClient()
+else:
+    llm_client = FakeLLM('{"question": "How long have you had these symptoms?", "topic": "duration"}')
 
 
 @app.post("/cases", status_code=201)
@@ -60,7 +66,6 @@ def create_case(payload: schemas.CaseIn, db: Session = Depends(get_db)):
         "red_flags": red_flags,
         "missing": missing,
     }
-llm_client = FakeLLM('{"question": "How long have you had these symptoms?", "topic": "duration"}')
 
 
 @app.get("/cases/{case_id}/followup")
@@ -77,7 +82,11 @@ def get_followup(case_id: int, db: Session = Depends(get_db)):
         {"age": case.age, "sex": case.sex, "complaint": case.complaint, "symptoms": symptoms}
     )
 
-    raw = llm_client.complete(build_followup_prompt(missing))
+    
+    try:
+        raw = llm_client.complete(build_followup_prompt(missing))
+    except Exception:
+        raw = ""
     followup = parse_followup(raw)
 
     if followup is None:
